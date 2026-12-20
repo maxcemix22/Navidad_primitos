@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Amigo Secreto de Navidad</title>
+<meta name="description" content="Amigo secreto de Navidad: anota tus 3 regalos y mira los de todos."><meta name="claude:search" content="Página de amigo secreto navideño. Cada persona escribe su nombre y anota tres ideas de regalo; todos ven la lista compartida de deseos. Diseño festivo con colores rojo y verde, nieve cayendo y tarjetas por participante. Similar a una lista de deseos o wishlist de intercambio de regalos.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  color-scheme:light;
+  --bg:#fff7ef; --card:#ffffff; --ink:#2b1d1d; --muted:#7a6666;
+  --red:#c62828; --red-d:#a31f1f; --green:#1f6b45; --gold:#d9a441;
+  --line:#ecd9c8; --soft:#fdeeee; --shadow:0 6px 20px rgba(120,40,30,.12);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#16110f; --card:#231a18; --ink:#f7eae4; --muted:#b9a39a;
+    --red:#e04848; --red-d:#c93a3a; --green:#4fae7b; --gold:#e8b957;
+    --line:#3a2b27; --soft:#2f1d1d; --shadow:0 6px 20px rgba(0,0,0,.4);
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#16110f; --card:#231a18; --ink:#f7eae4; --muted:#b9a39a;
+  --red:#e04848; --red-d:#c93a3a; --green:#4fae7b; --gold:#e8b957;
+  --line:#3a2b27; --soft:#2f1d1d; --shadow:0 6px 20px rgba(0,0,0,.4);
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.45;min-height:100vh}
+.snow{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.flake{position:absolute;top:-20px;color:var(--gold);opacity:.55;animation:fall linear infinite;user-select:none}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.flake{display:none}}
+header{position:relative;z-index:1;text-align:center;padding:36px 20px 26px;background:linear-gradient(135deg,var(--red),var(--red-d) 55%,#7e1414);color:#fff;border-radius:0 0 32px 32px;box-shadow:var(--shadow)}
+header .tree{font-size:46px;line-height:1}
+h1{font-family:"Fredoka","Trebuchet MS",system-ui,sans-serif;font-size:clamp(28px,7vw,42px);margin:8px 0 6px;letter-spacing:.5px}
+header p{margin:0 auto;max-width:520px;opacity:.95}
+main{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:22px 16px 60px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:var(--shadow)}
+.panel h2{font-family:"Fredoka","Trebuchet MS",system-ui,sans-serif;margin:0 0 4px;font-size:22px;color:var(--red)}
+.panel .sub{margin:0 0 16px;color:var(--muted);font-size:14px}
+label{display:block;font-weight:700;font-size:14px;margin:12px 0 5px}
+input[type=text],input[type=search]{width:100%;padding:12px 14px;font:inherit;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:12px;outline:none;transition:border-color .15s}
+input:focus{border-color:var(--green)}
+.gift{display:flex;gap:10px;align-items:center;margin-top:10px}
+.gift .n{flex:0 0 30px;height:30px;border-radius:50%;background:var(--green);color:#fff;font-weight:800;display:grid;place-items:center;font-size:14px}
+.gift input{flex:1}
+button{font:inherit;cursor:pointer;border:0;border-radius:14px;padding:13px 18px;font-weight:800}
+.primary{width:100%;margin-top:18px;background:var(--red);color:#fff;font-size:16px;box-shadow:0 4px 0 var(--red-d)}
+.primary:active{transform:translateY(2px);box-shadow:0 2px 0 var(--red-d)}
+.primary:disabled{opacity:.6;cursor:wait}
+.msg{margin-top:12px;font-size:14px;font-weight:700;min-height:20px}
+.msg.ok{color:var(--green)} .msg.err{color:var(--red)}
+.listhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:28px 2px 12px;flex-wrap:wrap}
+.listhead h2{font-family:"Fredoka","Trebuchet MS",system-ui,sans-serif;margin:0;font-size:22px}
+.count{background:var(--green);color:#fff;border-radius:999px;padding:3px 12px;font-size:13px;font-weight:800}
+.grid{display:grid;gap:14px;margin-top:12px}
+.card{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--red);border-radius:16px;padding:16px;box-shadow:var(--shadow)}
+.card:nth-child(even){border-left-color:var(--green)}
+.card .top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.card h3{margin:0;font-family:"Fredoka","Trebuchet MS",system-ui,sans-serif;font-size:20px;overflow-wrap:anywhere}
+.card ol{margin:10px 0 0;padding-left:22px}
+.card li{margin:4px 0;overflow-wrap:anywhere}
+.edit{background:var(--soft);color:var(--red);padding:6px 12px;font-size:13px;border-radius:999px}
+.empty{text-align:center;color:var(--muted);padding:30px 10px}
+footer{text-align:center;color:var(--muted);font-size:13px;margin-top:30px}
+</style>
+</head>
+<body>
+<div class="snow" id="snow" aria-hidden="true"></div>
+<header>
+  <div class="tree">🎄</div>
+  <h1>Amigo Secreto</h1>
+  <p>Escribe tu nombre y anota 3 regalos que te harían feliz. ¡Así tu amigo secreto sabrá qué elegir! 🎁</p>
+</header>
+
+<main>
+  <section class="panel" id="formPanel">
+    <h2>Mis deseos</h2>
+    <p class="sub">Si ya participaste, escribe el mismo nombre para actualizar tus opciones.</p>
+    <label for="name">Tu nombre</label>
+    <input type="text" id="name" maxlength="40" placeholder="Ej: María López" autocomplete="given-name">
+    <label>Tus 3 opciones de regalo</label>
+    <div class="gift"><span class="n">1</span><input type="text" class="g" maxlength="80" placeholder="Primera opción"></div>
+    <div class="gift"><span class="n">2</span><input type="text" class="g" maxlength="80" placeholder="Segunda opción"></div>
+    <div class="gift"><span class="n">3</span><input type="text" class="g" maxlength="80" placeholder="Tercera opción"></div>
+    <button class="primary" id="save">Guardar mi lista 🎅</button>
+    <div class="msg" id="msg" role="status"></div>
+  </section>
+
+  <div class="listhead">
+    <h2>Lista de deseos</h2>
+    <span class="count" id="count">0 personas</span>
+  </div>
+  <input type="search" id="q" placeholder="Buscar por nombre…">
+  <div class="grid" id="grid"><div class="empty">Cargando…</div></div>
+  <footer>Feliz Navidad ✨</footer>
+</main>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getFirestore, collection, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+// ====== PEGA AQUÍ TU CONFIGURACIÓN DE FIREBASE ======
+const firebaseConfig = {
+  apiKey: "PEGA_AQUI",
+  authDomain: "PEGA_AQUI",
+  projectId: "PEGA_AQUI",
+  storageBucket: "PEGA_AQUI",
+  messagingSenderId: "PEGA_AQUI",
+  appId: "PEGA_AQUI"
+};
+// =====================================================
+
+(function(){
+  // Nieve
+  var snow=document.getElementById('snow'),sym=['❄','❅','✦','❆'];
+  for(var i=0;i<22;i++){
+    var f=document.createElement('span');f.className='flake';
+    f.textContent=sym[i%sym.length];
+    f.style.left=(Math.random()*100)+'vw';
+    f.style.fontSize=(10+Math.random()*16)+'px';
+    f.style.animationDuration=(9+Math.random()*12)+'s';
+    f.style.animationDelay=(-Math.random()*15)+'s';
+    snow.appendChild(f);
+  }
+
+  var $=function(id){return document.getElementById(id)};
+  var nameEl=$('name'),gEls=[].slice.call(document.querySelectorAll('.g')),
+      msg=$('msg'),grid=$('grid'),saveBtn=$('save'),qEl=$('q');
+  var db=null,people=[],loaded=false;
+
+  function setMsg(t,c){msg.textContent=t||'';msg.className='msg'+(c?' '+c:'')}
+  function idOf(n){
+    return n.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')
+      .replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,60);
+  }
+  try{var saved=localStorage.getItem('as-name');if(saved)nameEl.value=saved;}catch(e){}
+
+  function render(){
+    var term=qEl.value.trim().toLowerCase();
+    var list=people.filter(function(p){return !term||p.name.toLowerCase().indexOf(term)>-1});
+    $('count').textContent=people.length+(people.length===1?' persona':' personas');
+    grid.textContent='';
+    if(!list.length){
+      var e=document.createElement('div');e.className='empty';
+      e.textContent=!loaded?'Cargando…':(people.length?'Nadie coincide con tu búsqueda.':'Aún no hay nadie. ¡Sé el primero en anotarte! 🎁');
+      grid.appendChild(e);return;
+    }
+    list.forEach(function(p){
+      var c=document.createElement('div');c.className='card';
+      var top=document.createElement('div');top.className='top';
+      var h=document.createElement('h3');h.textContent='🎁 '+p.name;
+      var b=document.createElement('button');b.className='edit';b.type='button';b.textContent='Editar';
+      b.onclick=function(){
+        nameEl.value=p.name;
+        gEls.forEach(function(g,i){g.value=p.gifts[i]||''});
+        setMsg('Editando la lista de '+p.name+'.');
+        window.scrollTo({top:0,behavior:'smooth'});
+      };
+      top.appendChild(h);top.appendChild(b);c.appendChild(top);
+      var ol=document.createElement('ol');
+      p.gifts.forEach(function(g){var li=document.createElement('li');li.textContent=g;ol.appendChild(li)});
+      c.appendChild(ol);grid.appendChild(c);
+    });
+  }
+  qEl.addEventListener('input',render);
+
+  saveBtn.addEventListener('click',async function(){
+    var name=nameEl.value.trim().replace(/\s+/g,' ');
+    var gifts=gEls.map(function(g){return g.value.trim()});
+    if(!name){setMsg('Escribe tu nombre.','err');return}
+    if(gifts.some(function(g){return !g})){setMsg('Completa las 3 opciones de regalo.','err');return}
+    var id=idOf(name);
+    if(!id){setMsg('Ese nombre no es válido.','err');return}
+    if(!db){setMsg('No se pudo conectar con la base de datos.','err');return}
+    saveBtn.disabled=true;setMsg('Guardando…');
+    try{
+      await setDoc(doc(db,'wishes',id),{name:name,gifts:gifts,updated:Date.now()});
+      try{localStorage.setItem('as-name',name)}catch(e){}
+      setMsg('¡Listo, '+name+'! Tu lista quedó guardada 🎉','ok');
+    }catch(err){
+      setMsg('No se pudo guardar. Intenta de nuevo.','err');
+    }
+    saveBtn.disabled=false;
+  });
+
+  var timer=setTimeout(function(){
+    if(!loaded){grid.textContent='';var e=document.createElement('div');e.className='empty';
+      e.textContent='No se pudo cargar la lista. Revisa tu conexión o tu acceso.';grid.appendChild(e)}
+  },10000);
+
+  (function(){
+    if(String(firebaseConfig.apiKey).indexOf('PEGA')===0){
+      clearTimeout(timer);grid.textContent='';
+      var e=document.createElement('div');e.className='empty';
+      e.textContent='Falta pegar la configuración de Firebase en el archivo.';grid.appendChild(e);return;
+    }
+    try{
+      db=getFirestore(initializeApp(firebaseConfig));
+      onSnapshot(collection(db,'wishes'),function(snap){
+        loaded=true;clearTimeout(timer);
+        people=snap.docs.map(function(s){return s.data()}).filter(function(x){return x&&x.name&&Array.isArray(x.gifts)})
+          .sort(function(a,b){return a.name.localeCompare(b.name,'es')});
+        render();
+      },function(){});
+    }catch(e){}
+  })();
+})();
+</script>
+</body>
+</html>
